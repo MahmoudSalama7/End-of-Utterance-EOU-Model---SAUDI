@@ -1,0 +1,49 @@
+# Model Configuration
+model_name: "CAMeL-Lab/bert-base-arabic-camelbert-msa"
+hidden_size: 256
+dropout: 0.1
+freeze_encoder: false  # Set to true for faster training with frozen encoder
+
+# Training Configuration
+batch_size: 16
+num_epochs: 3  # Reduced for faster training
+learning_rate: 2e-5
+weight_decay: 0.01
+warmup_steps: 100
+max_grad_norm: 1.0
+
+# Data Configuration
+max_length: 128  # Maximum sequence length
+train_split: 0.8
+val_split: 0.1
+test_split: 0.1
+
+# Optimization
+optimizer: "adamw"
+scheduler: "linear"  # linear, cosine, constant
+
+# Early Stopping
+early_stopping_patience: 3
+early_stopping_min_delta: 0.001
+
+# Logging
+log_interval: 10  # Log every N steps
+eval_interval: 100  # Evaluate every N steps
+save_interval: 500  # Save checkpoint every N steps
+
+# Weights & Biases
+use_wandb: false  # Disabled for simpler training
+wandb_project: "arabic-eou-detection"
+wandb_entity: "mahmoudsaalama"
+
+# Paths
+data_dir: "../data/processed"
+checkpoint_dir: "../checkpoints"
+output_dir: "../checkpoints/best_model"
+
+# Device
+device: "cuda"  # cuda or cpu
+mixed_precision: true  # Use mixed precision training (FP16)
+
+# Reproducibility
+seed: 42
